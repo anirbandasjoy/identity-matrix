@@ -1,0 +1,26 @@
+# ========== Development Only ==========
+ipython==8.21.0
+ipdb==0.13.13
+
+# ========== Testing Tools ==========
+pytest-xdist==3.5.0
+pytest-timeout==2.3.1
+pytest-html==4.1.1
+
+# ========== Code Quality ==========
+pylint==3.1.0
+bandit==1.7.8
+safety==3.0.1
+
+# ========== Type Checking ==========
+types-redis==4.6.0
+types-PyYAML==6.0.12.12
+
+# ========== Documentation ==========
+mkdocs==1.5.3
+mkdocs-material==9.5.11
+mkdocs-swagger-ui-tag==0.6.8
+
+# ========== Performance ==========
+py-spy==0.3.14
+memory-profiler==0.61.0

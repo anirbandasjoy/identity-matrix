@@ -1,0 +1,276 @@
+"""
+Pydantic schemas for Auth2X.
+Provides request/response models for all operations.
+"""
+
+# Base schemas
+from app.schemas.base import (
+    TimestampModel,
+    UUIDModel,
+    MetadataModel,
+    SuccessResponse,
+    ErrorResponse,
+    ValidationErrorResponse,
+    PaginationInfo,
+    PaginatedResponse,
+    PaginationParams,
+    SortParams,
+    FilterParams,
+)
+
+# User schemas
+from app.schemas.user.user_schema import (
+    UserResponse,
+    UserDetailResponse,
+    UserListResponse,
+    UserStatusUpdate,
+    UserMetadataUpdate,
+    UserFilter,
+)
+
+from app.schemas.user.profile_schema import (
+    ProfileResponse,
+    ProfileWithAvatarResponse,
+    ProfileCreate,
+    ProfileUpdate,
+    ProfilePartialUpdate,
+    PreferencesUpdate,
+)
+
+from app.schemas.user.identity_schema import (
+    IdentityResponse,
+    IdentityListResponse,
+    IdentityCreate,
+    EmailIdentityCreate,
+    PhoneIdentityCreate,
+    UsernameIdentityCreate,
+    OAuthIdentityCreate,
+    IdentityUpdate,
+    IdentityVerifyRequest,
+    IdentityFilter,
+)
+
+from app.schemas.user.device_schema import (
+    DeviceResponse,
+    DeviceListResponse,
+    DeviceCreate,
+    DeviceRegisterRequest,
+    DeviceUpdate,
+    DeviceTrustUpdate,
+)
+
+from app.schemas.user.session_schema import (
+    SessionResponse,
+    SessionDetailResponse,
+    SessionListResponse,
+    CurrentSessionResponse,
+    SessionCreate,
+    SessionFilter,
+)
+
+# Auth schemas
+from app.schemas.auth.auth_schema import (
+    RegisterRequest,
+    LoginRequest,
+    LogoutRequest,
+    RefreshTokenRequest,
+    VerifyEmailRequest,
+    VerifyPhoneRequest,
+    ResendVerificationRequest,
+    PasswordResetRequest,
+    PasswordResetComplete,
+    PasswordChangeRequest,
+    TokenResponse,
+    LoginResponse,
+    RegisterResponse,
+    LogoutResponse,
+    RefreshTokenResponse,
+    VerificationResponse,
+    VerificationCodeResponse,
+    OAuthLoginRequest,
+    OAuthTokenResponse,
+    OAuthUserInfo,
+    OAuthLinkRequest,
+    DeviceRegisterInfo,
+)
+
+# RBAC schemas
+from app.schemas.rbac.rbac_schema import (
+    RoleResponse,
+    RoleDetailResponse,
+    RoleCreate,
+    RoleUpdate,
+    RoleListResponse,
+    UserRoleResponse,
+    AssignRoleRequest,
+    PermissionResponse,
+    PermissionCreate,
+    PermissionUpdate,
+    PermissionListResponse,
+    UserPermissionsResponse,
+    AssignPermissionRequest,
+    BulkAssignPermissionsRequest,
+    RemovePermissionRequest,
+    CheckPermissionRequest,
+    CheckPermissionResponse,
+    AccessControlListResponse,
+)
+
+# Media schemas
+from app.schemas.media.avatar_schema import (
+    AvatarResponse,
+    AvatarDetailResponse,
+    AvatarUploadResponse,
+    AvatarListResponse,
+    AvatarUpload,
+    AvatarUpdate,
+    AvatarProcessingInfo,
+    SetProfileAvatarRequest,
+    CheckDuplicateResponse,
+)
+
+# Activity schemas
+from app.schemas.activity.activity_schema import (
+    ActivityAction,
+    ActivityResponse,
+    ActivityDetailResponse,
+    ActivityListResponse,
+    UserActivitySummary,
+    SecurityAuditResponse,
+    ActivityFilter,
+    SecurityEventFilter,
+    ActivityCreate,
+    BulkActivityCreate,
+)
+
+# Attribute schemas
+from app.schemas.attributes.attribute_schema import (
+    UserAttributeResponse,
+    UserAttributeListResponse,
+    PublicAttributesResponse,
+    UserAttributeCreate,
+    UserAttributeUpdate,
+    BulkAttributeUpdate,
+    AttributeFilter,
+)
+
+__all__ = [
+    # Base
+    "TimestampModel",
+    "UUIDModel",
+    "MetadataModel",
+    "SuccessResponse",
+    "ErrorResponse",
+    "ValidationErrorResponse",
+    "PaginationInfo",
+    "PaginatedResponse",
+    "PaginationParams",
+    "SortParams",
+    "FilterParams",
+    # User
+    "UserResponse",
+    "UserDetailResponse",
+    "UserListResponse",
+    "UserStatusUpdate",
+    "UserMetadataUpdate",
+    "UserFilter",
+    "ProfileResponse",
+    "ProfileWithAvatarResponse",
+    "ProfileCreate",
+    "ProfileUpdate",
+    "ProfilePartialUpdate",
+    "PreferencesUpdate",
+    "IdentityResponse",
+    "IdentityListResponse",
+    "IdentityCreate",
+    "EmailIdentityCreate",
+    "PhoneIdentityCreate",
+    "UsernameIdentityCreate",
+    "OAuthIdentityCreate",
+    "IdentityUpdate",
+    "IdentityVerifyRequest",
+    "IdentityFilter",
+    "DeviceResponse",
+    "DeviceListResponse",
+    "DeviceCreate",
+    "DeviceRegisterRequest",
+    "DeviceUpdate",
+    "DeviceTrustUpdate",
+    "SessionResponse",
+    "SessionDetailResponse",
+    "SessionListResponse",
+    "CurrentSessionResponse",
+    "SessionCreate",
+    "SessionFilter",
+    # Auth
+    "RegisterRequest",
+    "LoginRequest",
+    "LogoutRequest",
+    "RefreshTokenRequest",
+    "VerifyEmailRequest",
+    "VerifyPhoneRequest",
+    "ResendVerificationRequest",
+    "PasswordResetRequest",
+    "PasswordResetComplete",
+    "PasswordChangeRequest",
+    "TokenResponse",
+    "LoginResponse",
+    "RegisterResponse",
+    "LogoutResponse",
+    "RefreshTokenResponse",
+    "VerificationResponse",
+    "VerificationCodeResponse",
+    "OAuthLoginRequest",
+    "OAuthTokenResponse",
+    "OAuthUserInfo",
+    "OAuthLinkRequest",
+    "DeviceRegisterInfo",
+    # RBAC
+    "RoleResponse",
+    "RoleDetailResponse",
+    "RoleCreate",
+    "RoleUpdate",
+    "RoleListResponse",
+    "UserRoleResponse",
+    "AssignRoleRequest",
+    "PermissionResponse",
+    "PermissionCreate",
+    "PermissionUpdate",
+    "PermissionListResponse",
+    "UserPermissionsResponse",
+    "AssignPermissionRequest",
+    "BulkAssignPermissionsRequest",
+    "RemovePermissionRequest",
+    "CheckPermissionRequest",
+    "CheckPermissionResponse",
+    "AccessControlListResponse",
+    # Media
+    "AvatarResponse",
+    "AvatarDetailResponse",
+    "AvatarUploadResponse",
+    "AvatarListResponse",
+    "AvatarUpload",
+    "AvatarUpdate",
+    "AvatarProcessingInfo",
+    "SetProfileAvatarRequest",
+    "CheckDuplicateResponse",
+    # Activity
+    "ActivityAction",
+    "ActivityResponse",
+    "ActivityDetailResponse",
+    "ActivityListResponse",
+    "UserActivitySummary",
+    "SecurityAuditResponse",
+    "ActivityFilter",
+    "SecurityEventFilter",
+    "ActivityCreate",
+    "BulkActivityCreate",
+    # Attributes
+    "UserAttributeResponse",
+    "UserAttributeListResponse",
+    "PublicAttributesResponse",
+    "UserAttributeCreate",
+    "UserAttributeUpdate",
+    "BulkAttributeUpdate",
+    "AttributeFilter",
+]
